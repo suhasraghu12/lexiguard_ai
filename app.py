@@ -477,7 +477,7 @@ def main():
         st.markdown(
             """
             <div class="glass-card" style="text-align: center; padding: 50px 30px; margin-top: 40px;">
-                <span style="font-size: 4rem;">⚖️</span>
+                <span style="font-size: 4rem;"></span>
                 <h2 style="font-family: 'Playfair Display', serif; color: #ffffff; margin-top: 20px; font-weight: 700;">LexiGuard Legal Intelligence</h2>
                 <p style="color: #94a3b8; font-size: 1.05rem; max-width: 600px; margin: 15px auto 30px auto; line-height: 1.6;">
                     Upload statutory materials, contracts, or reference documentation to analyze provisions, verify compliance, and audit factual assertions against your private source materials instantly.
