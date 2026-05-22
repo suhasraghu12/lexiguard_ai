@@ -1,0 +1,41 @@
+# ===========================================================================
+# LexiGuard AI — Git Ignore Settings
+# ===========================================================================
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*
+
+# Local Databases & Persistent Indexes
+chroma_db/
+*.db
+*.sqlite3
+
+# Python Caches, Compilations & Builds
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+include/
+
+# IDEs & System Settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

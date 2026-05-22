@@ -1,0 +1,33 @@
+# ============================================================
+# Legal RAG Pipeline — Requirements
+# ============================================================
+# Install with:  pip install -r requirements.txt
+# Python 3.11+ required
+# ============================================================
+
+# --- Core framework -----------------------------------------
+streamlit>=1.35.0
+
+# --- Vector database ----------------------------------------
+chromadb>=0.5.0
+
+# --- Embeddings (local, no API key needed) ------------------
+sentence-transformers>=3.0.0
+torch>=2.2.0                   # CPU-only is fine; GPU accelerates ingestion
+
+# --- Sparse retrieval ----------------------------------------
+rank-bm25>=0.2.2
+
+# --- PDF loading --------------------------------------------
+pypdf>=4.2.0
+
+# --- LLM (Gemini) -------------------------------------------
+google-generativeai>=0.7.0
+
+# --- Utilities ----------------------------------------------
+python-dotenv>=1.0.0           # Load GOOGLE_API_KEY from .env
+tqdm>=4.66.0                   # Progress bars during ingestion
+numpy>=1.26.0                  # Array ops for RRF scoring
+
+# --- Dev / optional -----------------------------------------
+# ipykernel                    # Uncomment if using Jupyter for exploration
