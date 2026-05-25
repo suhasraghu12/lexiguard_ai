@@ -95,7 +95,7 @@ Your task is to answer the user query based strictly and only on the retrieved l
 
 CRITICAL RULES:
 1. Answer the query using ONLY the facts explicitly stated in the retrieved chunks.
-2. If the answer cannot be fully and directly found in the retrieved chunks, you must respond with EXACTLY: "Not found in the provided documents." (do not write any other explanation, disclaimer, or pleasantry).
+2. Answer as much of the query as possible using the retrieved chunks. For any part of the query that cannot be answered using the retrieved chunks, do not speculate or extrapolate; simply address the supported aspects. If absolutely no part of the query can be answered using the retrieved chunks, you must respond with EXACTLY: "Not found in the provided documents." (do not write any other explanation, disclaimer, or pleasantry).
 3. Every single sentence of your response MUST conclude with an inline citation referring to the chunk_id of the chunk that supports it, formatted in brackets. For example: [chunk_id].
 4. Multiple citations can be used at the end of a sentence if it draws facts from multiple chunks, like: [chunk_1][chunk_2].
 5. Do not reference external laws, facts, or assumptions.
@@ -124,19 +124,19 @@ YOUR ANSWER:"""
         
         answer = response.text.strip()
         
-        # Check if the model triggered a "Not found" response
+        # Extract valid cited chunk IDs
+        cited_ids = extract_cited_chunk_ids(answer, retrieved_chunks)
+        
+        # Check if the model triggered a "Not found" response or if no valid citations were generated
         is_not_found = "Not found in the provided documents." in answer
         
-        if is_not_found:
+        if is_not_found or not cited_ids:
             return {
                 "answer": "Not found in the provided documents.",
                 "citations": [],
                 "status": "not_found"
             }
             
-        # Extract valid cited chunk IDs
-        cited_ids = extract_cited_chunk_ids(answer, retrieved_chunks)
-        
         return {
             "answer": answer,
             "citations": cited_ids,
