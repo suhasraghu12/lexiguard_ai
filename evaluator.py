@@ -91,6 +91,13 @@ def evaluate_faithfulness(answer: str, retrieved_chunks: List[Dict[str, Any]]) -
 Your task is to evaluate the faithfulness of a generated answer against the retrieved legal context chunks.
 You must determine if every individual factual claim made in the generated answer is directly, explicitly, and fully supported by the retrieved context.
 
+SPECIAL INSTRUCTION FOR SCENARIO-BASED ANSWERS:
+If the generated answer applies the legal definitions, rules, or principles from the retrieved chunks to the facts of a scenario described in the user's query, the claim is considered supported ("yes") as long as:
+1. The application is logically correct according to the retrieved chunks.
+2. The scenario facts are assumed to be true as stated in the query.
+3. No external laws, assumptions, or legal concepts not in the chunks are introduced.
+Do not mark a claim as "no" simply because the retrieved chunks do not mention the specific scenario names, entities, or objects (e.g. "Rahul", "watch") present in the query.
+
 INSTRUCTIONS:
 1. Carefully read the retrieved legal context chunks.
 2. Split the generated answer into its individual factual claims/sentences.

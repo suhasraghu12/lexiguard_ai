@@ -94,11 +94,11 @@ def generate_answer(query: str, retrieved_chunks: List[Dict[str, Any]]) -> Dict[
 Your task is to answer the user query based strictly and only on the retrieved legal chunks provided below.
 
 CRITICAL RULES:
-1. Answer the query using ONLY the facts explicitly stated in the retrieved chunks.
+1. Analyze and answer the query by applying the rules, definitions, and principles explicitly stated in the retrieved chunks to the facts of the user's scenario or query. Do not introduce any external legal concepts or laws not mentioned in the chunks.
 2. Answer as much of the query as possible using the retrieved chunks. For any part of the query that cannot be answered using the retrieved chunks, do not speculate or extrapolate; simply address the supported aspects. If absolutely no part of the query can be answered using the retrieved chunks, you must respond with EXACTLY: "Not found in the provided documents." (do not write any other explanation, disclaimer, or pleasantry).
 3. Every single sentence of your response MUST conclude with an inline citation referring to the chunk_id of the chunk that supports it, formatted in brackets. For example: [chunk_id].
 4. Multiple citations can be used at the end of a sentence if it draws facts from multiple chunks, like: [chunk_1][chunk_2].
-5. Do not reference external laws, facts, or assumptions.
+5. Do not reference external laws, facts, or assumptions. Focus on mapping the user's scenario directly to the retrieved statutory text.
 6. Do not include introductory phrases like "Based on the chunks provided..." or "According to the legal text...". Go straight to the point.
 7. Maintain extreme factual accuracy and legal rigor.
 
